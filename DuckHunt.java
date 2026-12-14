@@ -31,11 +31,19 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 		// FASE 1: mida del tauler
 		do {
 			System.out.println("Ample del tauler (20-40):");
+			while (!llegir.hasNextInt()) {   // si no és un número, el descartem i tornem a demanar
+				llegir.next();
+				System.out.println("Això no és un número. Ample del tauler (20-40):");
+			}
 			ample = llegir.nextInt();
 		} while (ample < 20 || ample > 40);
 
 		do {
 			System.out.println("Alt del tauler (10-20):");
+			while (!llegir.hasNextInt()) {
+				llegir.next();
+				System.out.println("Això no és un número. Alt del tauler (10-20):");
+			}
 			alt = llegir.nextInt();
 		} while (alt < 10 || alt > 20);
 
