@@ -34,8 +34,6 @@ L'he executat unes quantes vegades amb el tauler de 20x10 (el més petit, on és
 
 ## Fonts que vaig fer servir
 
-- Enunciat del projecte i apunts de classe de M03 (Programació): `Scanner`, bucles `while` / `do ... while` i arrays.
-- Curs "Java desde cero" de Píldoras Informáticas, sobretot els vídeos de bucles i d'arrays bidimensionals (el tauler és com una matriu de files i columnes): https://www.youtube.com/playlist?list=PLU8oAlHdN5BktAXdEVCLUYzvDyqRQJ2lk
-- Documentació de la classe `Random`, per entendre què torna `nextInt`: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html
+- Enunciat del projecte i apunts de classe de M03 (Programació): `Random`, bucles `do ... while` i condicions.
 
 Autors: Erik i Andrés.
