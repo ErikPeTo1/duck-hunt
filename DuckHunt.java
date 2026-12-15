@@ -120,6 +120,16 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			gy = ny;
 		}
 
+		// FASE 7: guanyar / perdre (Erik)
+		// (dins del bucle s'ha de comprovar dues vegades: després del moviment del jugador i després del de G)
+		if (rescatat && dx == sx && dy == sy) {
+			System.out.println("Has portat el pollet a la sortida. HAS GUANYAT!");
+			acabat = true;
+		} else if (gx == dx && gy == dy) {   // també si el jugador porta D a sobre de G
+			System.out.println("La guineu ha caçat el pollet. Has perdut...");
+			acabat = true;
+		}
+
 		llegir.close();
 	}
 }
