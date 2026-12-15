@@ -94,6 +94,32 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			System.out.println();
 		}
 
+		// FASE 5: moure la guineu (Erik)
+		// (a la fase 4 aquest bloc anirà dins del bucle, després del moviment del jugador)
+		int pasX = 0, pasY = 0;                  // cap on ha d'anar G: -1, 0 o 1
+		if (dx > gx) pasX = 1; else if (dx < gx) pasX = -1;
+		if (dy > gy) pasY = 1; else if (dy < gy) pasY = -1;
+
+		boolean primerX = Math.abs(dx - gx) >= Math.abs(dy - gy);   // primer l'eix on és més lluny
+		int nx = gx, ny = gy;
+		if (primerX) nx += pasX; else ny += pasY;
+
+		if (!rescatat && nx == jx && ny == jy) {   // no pot trepitjar J: prova l'altre eix
+			nx = gx;
+			ny = gy;
+			if (primerX) {
+				if (pasY == 0) pasY = (gy + 1 < alt) ? 1 : -1;   // J just al mig: l'esquiva per un costat
+				ny += pasY;
+			} else {
+				if (pasX == 0) pasX = (gx + 1 < ample) ? 1 : -1;
+				nx += pasX;
+			}
+		}
+		if (!(!rescatat && nx == jx && ny == jy)) {   // si encara cau sobre J, es queda quieta
+			gx = nx;
+			gy = ny;
+		}
+
 		llegir.close();
 	}
 }
