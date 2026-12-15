@@ -1,3 +1,4 @@
+import java.util.Random;
 import java.util.Scanner;
 
 public class DuckHunt {
@@ -28,7 +29,7 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 		boolean rescatat = false;    // true quan J arriba a D
 		boolean acabat = false;      // true quan la partida s'acaba
 
-		// FASE 1: mida del tauler
+		// FASE 1: mida del tauler (Erikpeto)
 		do {
 			System.out.println("Ample del tauler (20-40):");
 			while (!llegir.hasNextInt()) {   // si no és un número, el descartem i tornem a demanar
@@ -48,6 +49,31 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 		} while (alt < 10 || alt > 20);
 
 		// FASE 2: col·locar figures (Pistacho)
+		Random atzar = new Random();   // nextInt(n) dona 0..n-1
+
+		jx = atzar.nextInt(ample);
+		jy = atzar.nextInt(alt);
+
+		do {   // el pollet no pot caure sobre el jugador
+			dx = atzar.nextInt(ample);
+			dy = atzar.nextInt(alt);
+		} while (dx == jx && dy == jy);
+
+		do {   // la guineu no pot caure sobre J ni D
+			gx = atzar.nextInt(ample);
+			gy = atzar.nextInt(alt);
+		} while ((gx == jx && gy == jy) || (gx == dx && gy == dy));
+
+		do {   // la sortida no pot caure sobre J, D ni G
+			sx = atzar.nextInt(ample);
+			sy = atzar.nextInt(alt);
+		} while ((sx == jx && sy == jy) || (sx == dx && sy == dy) || (sx == gx && sy == gy));
+
+		// Prova: coordenades de cada figura
+		System.out.println("J: (" + jx + ", " + jy + ")");
+		System.out.println("D: (" + dx + ", " + dy + ")");
+		System.out.println("G: (" + gx + ", " + gy + ")");
+		System.out.println("X: (" + sx + ", " + sy + ")");
 
 		// FASE 3: dibuixar el tauler (Erik)
 
