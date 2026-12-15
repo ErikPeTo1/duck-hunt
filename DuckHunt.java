@@ -76,6 +76,23 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 		System.out.println("X: (" + sx + ", " + sy + ")");
 
 		// FASE 3: dibuixar el tauler (Erik)
+		// (a la fase 4 aquest bloc anirà dins del bucle de joc)
+		for (int y = 0; y < alt; y++) {          // files
+			for (int x = 0; x < ample; x++) {    // columnes
+				if (!rescatat && x == jx && y == jy) {   // J desapareix quan rescata D
+					System.out.print("J");
+				} else if (x == dx && y == dy) {
+					System.out.print("D");
+				} else if (x == gx && y == gy) {
+					System.out.print("G");
+				} else if (x == sx && y == sy) {
+					System.out.print("X");
+				} else {
+					System.out.print(".");
+				}
+			}
+			System.out.println();
+		}
 
 		llegir.close();
 	}
