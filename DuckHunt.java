@@ -48,7 +48,10 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			alt = llegir.nextInt();
 		} while (alt < 10 || alt > 20);
 
-		// FASE 2: col·locar figures (Pistacho)
+		// ==================================================================
+		// FASE 2 · Pistacho · Col·locar figures a l'atzar
+		// Cada figura surt en una casella lliure: si coincideix, es torna a tirar.
+		// ==================================================================
 		Random atzar = new Random();   // nextInt(n) dona 0..n-1
 
 		jx = atzar.nextInt(ample);
@@ -68,31 +71,58 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			sx = atzar.nextInt(ample);
 			sy = atzar.nextInt(alt);
 		} while ((sx == jx && sy == jy) || (sx == dx && sy == dy) || (sx == gx && sy == gy));
+		// ======================== fi FASE 2 · Pistacho ====================
 
-		// Prova: coordenades de cada figura
-		System.out.println("J: (" + jx + ", " + jy + ")");
-		System.out.println("D: (" + dx + ", " + dy + ")");
-		System.out.println("G: (" + gx + ", " + gy + ")");
-		System.out.println("X: (" + sx + ", " + sy + ")");
+		// ==================================================================
+		// FASE 4 · Pistacho · Bucle de joc + moure J
+		// Cada torn: 1) dibuixar el tauler  2) llegir la tecla  3) moure J
+		// ==================================================================
+		while (!acabat) {
 
-		// FASE 3: dibuixar el tauler (Erik)
-		// (a la fase 4 aquest bloc anirà dins del bucle de joc)
-		for (int y = 0; y < alt; y++) {          // files
-			for (int x = 0; x < ample; x++) {    // columnes
-				if (!rescatat && x == jx && y == jy) {   // J desapareix quan rescata D
-					System.out.print("J");
-				} else if (x == dx && y == dy) {
-					System.out.print("D");
-				} else if (x == gx && y == gy) {
-					System.out.print("G");
-				} else if (x == sx && y == sy) {
-					System.out.print("X");
+			// 1) Dibuixar el tauler -> codi de l'ERIK (FASE 3), sense canvis
+			// ------------------------------------------------------------
+			for (int y = 0; y < alt; y++) {          // files
+				for (int x = 0; x < ample; x++) {    // columnes
+					if (!rescatat && x == jx && y == jy) {   // J desapareix quan rescata D
+						System.out.print("J");
+					} else if (x == dx && y == dy) {
+						System.out.print("D");
+					} else if (x == gx && y == gy) {
+						System.out.print("G");
+					} else if (x == sx && y == sy) {
+						System.out.print("X");
+					} else {
+						System.out.print(".");
+					}
+				}
+				System.out.println();
+			}
+			// ------------------- fi codi de l'ERIK ---------------------
+
+			// 2) Llegir la tecla
+			System.out.println("Moviment (W A S D):");
+			if (!llegir.hasNext()) {   // si s'acaba l'entrada (Ctrl+D), sortim
+				acabat = true;
+			} else {
+				char tecla = Character.toLowerCase(llegir.next().charAt(0));   // 'W' i 'w' valen igual
+
+				// 3) Moure J una casella, sense sortir del tauler
+				if (tecla == 'w' && jy > 0) {
+					jy--;
+				} else if (tecla == 's' && jy < alt - 1) {
+					jy++;
+				} else if (tecla == 'a' && jx > 0) {
+					jx--;
+				} else if (tecla == 'd' && jx < ample - 1) {
+					jx++;
+				} else if (tecla != 'w' && tecla != 'a' && tecla != 's' && tecla != 'd') {
+					System.out.println("Només W, A, S o D.");
 				} else {
-					System.out.print(".");
+					System.out.println("Per aquí no pots, és la vora del tauler.");
 				}
 			}
-			System.out.println();
 		}
+		// ======================== fi FASE 4 · Pistacho ====================
 
 		llegir.close();
 	}
