@@ -78,7 +78,7 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 		// FASE 4 · Pistacho · Bucle de joc + moure J
 		// Cada torn: 1) dibuixar  2) llegir la tecla  3) moure J
 		//            4) comprovar final  5) moure G  6) tornar a comprovar
-		// Els passos 4, 5 i 6 són de l'Erik (fases 5 i 7): aquí només deixo el lloc.
+		// Els passos 4, 5 i 6 són de l'Erik (fases 5 i 7).
 		// ==================================================================
 		while (!acabat) {
 
@@ -146,13 +146,53 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			}
 			// ======================== fi FASE 6 · Pistacho ====================
 
-			// 4) Comprovar guanyar / perdre després del moviment de J -> FASE 7 · Erik
+			// 4) Comprovar guanyar / perdre després del moviment de J
+			// FASE 7: guanyar / perdre (Erik)
+			if (rescatat && dx == sx && dy == sy) {
+				System.out.println("Has portat el pollet a la sortida. HAS GUANYAT!");
+				acabat = true;
+			} else if (gx == dx && gy == dy) {   // també si el jugador porta D a sobre de G
+				System.out.println("La guineu ha caçat el pollet. Has perdut...");
+				acabat = true;
+			}
 
 			// Si J ja ha guanyat (o ha portat D a sobre de G), la guineu no es mou
 			if (!acabat) {
-				// 5) Moure la guineu -> FASE 5 · Erik
+				// 5) Moure la guineu
+				// FASE 5: moure la guineu (Erik)
+				int pasX = 0, pasY = 0;                  // cap on ha d'anar G: -1, 0 o 1
+				if (dx > gx) pasX = 1; else if (dx < gx) pasX = -1;
+				if (dy > gy) pasY = 1; else if (dy < gy) pasY = -1;
 
-				// 6) Tornar a comprovar guanyar / perdre (G pot atrapar D) -> FASE 7 · Erik
+				boolean primerX = Math.abs(dx - gx) >= Math.abs(dy - gy);   // primer l'eix on és més lluny
+				int nx = gx, ny = gy;
+				if (primerX) nx += pasX; else ny += pasY;
+
+				if (!rescatat && nx == jx && ny == jy) {   // no pot trepitjar J: prova l'altre eix
+					nx = gx;
+					ny = gy;
+					if (primerX) {
+						if (pasY == 0) pasY = (gy + 1 < alt) ? 1 : -1;   // J just al mig: l'esquiva per un costat
+						ny += pasY;
+					} else {
+						if (pasX == 0) pasX = (gx + 1 < ample) ? 1 : -1;
+						nx += pasX;
+					}
+				}
+				if (!(!rescatat && nx == jx && ny == jy)) {   // si encara cau sobre J, es queda quieta
+					gx = nx;
+					gy = ny;
+				}
+
+				// 6) Tornar a comprovar guanyar / perdre (G pot atrapar D)
+				// FASE 7: guanyar / perdre (Erik)
+				if (rescatat && dx == sx && dy == sy) {
+					System.out.println("Has portat el pollet a la sortida. HAS GUANYAT!");
+					acabat = true;
+				} else if (gx == dx && gy == dy) {   // també si el jugador porta D a sobre de G
+					System.out.println("La guineu ha caçat el pollet. Has perdut...");
+					acabat = true;
+				}
 			}
 		}
 		// ======================== fi FASE 4 · Pistacho ====================
