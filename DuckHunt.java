@@ -75,7 +75,9 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 
 		// ==================================================================
 		// FASE 4 · Pistacho · Bucle de joc + moure J
-		// Cada torn: 1) dibuixar el tauler  2) llegir la tecla  3) moure J
+		// Cada torn: 1) dibuixar  2) llegir la tecla  3) moure J
+		//            4) comprovar final  5) moure G  6) tornar a comprovar
+		// Els passos 4, 5 i 6 són de l'Erik (fases 5 i 7): aquí només deixo el lloc.
 		// ==================================================================
 		while (!acabat) {
 
@@ -120,6 +122,15 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 				} else {
 					System.out.println("Per aquí no pots, és la vora del tauler.");
 				}
+			}
+
+			// 4) Comprovar guanyar / perdre després del moviment de J -> FASE 7 · Erik
+
+			// Si J ja ha guanyat (o ha portat D a sobre de G), la guineu no es mou
+			if (!acabat) {
+				// 5) Moure la guineu -> FASE 5 · Erik
+
+				// 6) Tornar a comprovar guanyar / perdre (G pot atrapar D) -> FASE 7 · Erik
 			}
 		}
 		// ======================== fi FASE 4 · Pistacho ====================
