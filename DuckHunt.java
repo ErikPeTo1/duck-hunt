@@ -28,9 +28,9 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 		int sx = 0, sy = 0;          // sortida (X)
 		boolean rescatat = false;    // true quan J arriba a D
 		boolean acabat = false;      // true quan la partida s'acaba
-		int moviments = 0;           // FASE 8: moviments fets pel jugador
+		int moviments = 0;           // moviments fets pel jugador
 
-		// FASE 1: mida del tauler (Erikpeto)
+		// FASE 1: mida del tauler (Erik)
 		do {
 			System.out.println("Ample del tauler (20-40):");
 			while (!llegir.hasNextInt()) {   // si no és un número, el descartem i tornem a demanar
@@ -49,10 +49,7 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			alt = llegir.nextInt();
 		} while (alt < 10 || alt > 20);
 
-		// ==================================================================
-		// FASE 2 · Pistacho · Col·locar figures a l'atzar
-		// Cada figura surt en una casella lliure: si coincideix, es torna a tirar.
-		// ==================================================================
+		// FASE 2: col·locar figures a l'atzar, cadascuna en una casella lliure (Pistacho)
 		Random atzar = new Random();   // nextInt(n) dona 0..n-1
 
 		jx = atzar.nextInt(ample);
@@ -72,18 +69,11 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			sx = atzar.nextInt(ample);
 			sy = atzar.nextInt(alt);
 		} while ((sx == jx && sy == jy) || (sx == dx && sy == dy) || (sx == gx && sy == gy));
-		// ======================== fi FASE 2 · Pistacho ====================
 
-		// ==================================================================
-		// FASE 4 · Pistacho · Bucle de joc + moure J
-		// Cada torn: 1) dibuixar  2) llegir la tecla  3) moure J
-		//            4) comprovar final  5) moure G  6) tornar a comprovar
-		// Els passos 4, 5 i 6 són de l'Erik (fases 5 i 7).
-		// ==================================================================
+		// FASE 4: bucle de joc, un torn per volta (Pistacho)
 		while (!acabat) {
 
-			// 1) Dibuixar el tauler -> codi de l'ERIK (FASE 3), sense canvis
-			// ------------------------------------------------------------
+			// FASE 3: dibuixar el tauler (Erik)
 			for (int y = 0; y < alt; y++) {          // files
 				for (int x = 0; x < ample; x++) {    // columnes
 					if (!rescatat && x == jx && y == jy) {   // J desapareix quan rescata D
@@ -100,18 +90,16 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 				}
 				System.out.println();
 			}
-			// ------------------- fi codi de l'ERIK ---------------------
 
-			int abansX = jx, abansY = jy;   // FASE 8: per saber si J s'ha mogut de veritat
+			int abansX = jx, abansY = jy;   // per saber si J s'ha mogut de veritat
 
-			// 2) Llegir la tecla
+			// FASE 4: llegir la tecla i moure J sense sortir del tauler (Pistacho)
 			System.out.println("Moviment (W A S D):");
 			if (!llegir.hasNext()) {   // si s'acaba l'entrada (Ctrl+D), sortim
 				acabat = true;
 			} else {
 				char tecla = Character.toLowerCase(llegir.next().charAt(0));   // 'W' i 'w' valen igual
 
-				// 3) Moure J una casella, sense sortir del tauler
 				if (tecla == 'w' && jy > 0) {
 					jy--;
 				} else if (tecla == 's' && jy < alt - 1) {
@@ -127,16 +115,12 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 				}
 			}
 
-			// FASE 8 · Pistacho · només compta si J ha canviat de casella (no les vores ni les tecles dolentes)
+			// FASE 8: comptar el moviment només si J ha canviat de casella (Pistacho)
 			if (jx != abansX || jy != abansY) {
 				moviments++;
 			}
 
-			// ==================================================================
-			// FASE 6 · Pistacho · Rescat del pollet
-			// Quan J arriba a D, J desapareix (ja no es dibuixa) i a partir
-			// d'aquí WASD mou D: J i D van junts, així que D copia la posició de J.
-			// ==================================================================
+			// FASE 6: rescat del pollet, J desapareix i D el segueix (Pistacho)
 			if (!rescatat && jx == dx && jy == dy) {
 				rescatat = true;
 				System.out.println("Has rescatat el pollet! Ara porta'l a la sortida (X).");
@@ -144,10 +128,8 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 				dx = jx;
 				dy = jy;
 			}
-			// ======================== fi FASE 6 · Pistacho ====================
 
-			// 4) Comprovar guanyar / perdre després del moviment de J
-			// FASE 7: guanyar / perdre (Erik)
+			// FASE 7: guanyar / perdre després del moviment de J (Erik)
 			if (rescatat && dx == sx && dy == sy) {
 				System.out.println("Has portat el pollet a la sortida. HAS GUANYAT!");
 				acabat = true;
@@ -156,9 +138,7 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 				acabat = true;
 			}
 
-			// Si J ja ha guanyat (o ha portat D a sobre de G), la guineu no es mou
-			if (!acabat) {
-				// 5) Moure la guineu
+			if (!acabat) {   // si la partida ja s'ha acabat, la guineu no es mou
 				// FASE 5: moure la guineu (Erik)
 				int pasX = 0, pasY = 0;                  // cap on ha d'anar G: -1, 0 o 1
 				if (dx > gx) pasX = 1; else if (dx < gx) pasX = -1;
@@ -184,8 +164,7 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 					gy = ny;
 				}
 
-				// 6) Tornar a comprovar guanyar / perdre (G pot atrapar D)
-				// FASE 7: guanyar / perdre (Erik)
+				// FASE 7: guanyar / perdre després del moviment de G (Erik)
 				if (rescatat && dx == sx && dy == sy) {
 					System.out.println("Has portat el pollet a la sortida. HAS GUANYAT!");
 					acabat = true;
@@ -195,9 +174,8 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 				}
 			}
 		}
-		// ======================== fi FASE 4 · Pistacho ====================
 
-		// FASE 8 · Pistacho · mostrar el comptador en acabar la partida
+		// FASE 8: mostrar el comptador en acabar la partida (Pistacho)
 		System.out.println("Has fet " + moviments + " moviments.");
 
 		llegir.close();
