@@ -20,7 +20,7 @@ Un comptador de moviments del jugador. Suma 1 cada vegada que el jugador es mou 
 
 ## Complicacions
 
-*(Pendent: ho escric amb les meves paraules.)*
+**El plantejament.** El que més em va costar va ser pensar com fer-ho abans de posar-me a programar: on posar el comptador i quan s'ha de sumar un moviment.
 
 ## Proves
 
