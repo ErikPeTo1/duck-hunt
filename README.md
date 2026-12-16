@@ -1,54 +1,32 @@
-# Duck Hunt · Fase 4: bucle de joc + moure J
+# Duck Hunt · Fase 6: rescat del pollet
 
 Joc per terminal en Java: el Jugador (J) ha de rescatar el pollet (D) abans que la guineu (G) i portar-lo a la sortida (X).
 
-Aquesta branca és la meva fase, la 4 (Andrés / Pistacho). Issue: #5.
+Aquesta branca és la meva fase, la 6 (Andrés / Pistacho). Issue: #7. Surt de `fase-4`.
 
 Executar: `java DuckHunt.java`
 
 ## Què he fet
 
-He fet el bucle principal del joc. A cada torn passen tres coses:
+Quan la J arriba a la casella del pollet:
 
-1. Es dibuixa el tauler (el codi de dibuixar és de l'Erik, fase 3; jo només l'he posat dins del bucle).
-2. Es llegeix una tecla.
-3. La J es mou una casella amb W, A, S o D.
-
-El bucle és un `while (!acabat)`. De moment no hi ha manera de guanyar ni perdre (això és la fase 7), així que per sortir cal fer Ctrl+C o Ctrl+D.
+1. `rescatat` passa a `true` i surt el missatge "Has rescatat el pollet! Ara porta'l a la sortida (X)."
+2. La J desapareix del tauler.
+3. A partir d'aquí, amb W, A, S i D es mou la D.
 
 ## Com ho he fet
 
-- Llegeixo la tecla amb `llegir.next()` i em quedo amb la primera lletra amb `charAt(0)`. La passo a minúscula amb `Character.toLowerCase`, així `W` i `w` fan el mateix.
-- Cada tecla canvia una coordenada de la J:
-
-| Tecla | Moviment | Codi |
-|---|---|---|
-| W | amunt | `jy--` |
-| S | avall | `jy++` |
-| A | esquerra | `jx--` |
-| D | dreta | `jx++` |
-
-- Abans de moure comprovo que no surti del tauler (`jy > 0`, `jy < alt - 1`, `jx > 0`, `jx < ample - 1`). Si és a la vora, no es mou i surt un avís.
-- Si la tecla no és W, A, S ni D, surt "Només W, A, S o D.".
-- He tret els `println` de prova de la fase 2, perquè ara ja es veu el tauler.
-- Al codi he marcat amb comentaris quina part és meva i quina és de l'Erik.
+- Després de moure la J, comprovo si ha caigut a sobre de la D: `!rescatat && jx == dx && jy == dy`.
+- Per fer que WASD mogui la D no he tocat el codi de moure de la fase 4: la J es continua movent igual, però si ja està rescatat la D copia la posició de la J (`dx = jx; dy = jy;`). Així el jugador "arrossega" el pollet i les vores del tauler ja funcionen soles.
+- Que la J desaparegui ja ho fa el dibuix: només pinta la J si `!rescatat`.
 
 ## Complicacions
 
-**Tenir clares les tecles i el moviment.** El que més em va costar va ser tenir al cap quina tecla fa cada moviment i passar-ho a codi: saber quina coordenada canvia (la x o la y) i si suma o resta. Per això m'he fet la taula de dalt.
+*(Pendent: ho escric amb les meves paraules.)*
 
 ## Proves
 
-- Tauler de 20x10, prement `a` moltes vegades i després `w` moltes vegades: la J arriba a la cantonada (0, 0) i no se'n surt; a cada intent de passar la vora surt l'avís.
-- Una tecla que no toca (`x`): surt "Només W, A, S o D." i la J no es mou.
-- `D` en majúscula: la J es mou a la dreta igual que amb `d`.
-
-## Fonts que vaig fer servir
-
-Exercicis de classe de M03, del meu repositori [DAM-java](https://github.com/TehmKench/DAM-java):
-
-- [EJ34](https://github.com/TehmKench/DAM-java/blob/main/03-Switch/EJ34.java): llegir una lletra amb `sc.next().toLowerCase().charAt(0)`, el mateix que faig per llegir la tecla.
-- [EJ59](https://github.com/TehmKench/DAM-java/blob/main/07-Combinados/EJ59.java): joc amb `Random` i un `while` que es repeteix fins que s'acaba la partida.
-- [EJ74](https://github.com/TehmKench/DAM-java/blob/main/09-Array/EJ74.java): joc d'enfonsar vaixells, amb el bucle `while (!guanyat)` i un tauler de files i columnes.
+- Partides de 20x10 portant la J cap a la D: quan hi arriba surt el missatge, la J ja no es veu i les tecles mouen la D.
+- Amb el pollet rescatat, anar contra la vora: la D no surt del tauler i surt l'avís.
 
 Autors: Erik i Andrés.

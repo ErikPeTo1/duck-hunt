@@ -124,6 +124,20 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 				}
 			}
 
+			// ==================================================================
+			// FASE 6 · Pistacho · Rescat del pollet
+			// Quan J arriba a D, J desapareix (ja no es dibuixa) i a partir
+			// d'aquí WASD mou D: J i D van junts, així que D copia la posició de J.
+			// ==================================================================
+			if (!rescatat && jx == dx && jy == dy) {
+				rescatat = true;
+				System.out.println("Has rescatat el pollet! Ara porta'l a la sortida (X).");
+			} else if (rescatat) {
+				dx = jx;
+				dy = jy;
+			}
+			// ======================== fi FASE 6 · Pistacho ====================
+
 			// 4) Comprovar guanyar / perdre després del moviment de J -> FASE 7 · Erik
 
 			// Si J ja ha guanyat (o ha portat D a sobre de G), la guineu no es mou
