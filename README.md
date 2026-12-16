@@ -24,6 +24,8 @@ Quan la J arriba a la casella del pollet:
 
 **El plantejament.** El que més em va costar va ser pensar com fer-ho abans de posar-me a programar: com fer que, un cop rescatat, les tecles moguessin la D en lloc de la J.
 
+**Les condicions dels `if`.** De vegades tenia clar que calia un `if`, però no sabia quina condició havia de posar-hi.
+
 ## Proves
 
 - Partides de 20x10 portant la J cap a la D: quan hi arriba surt el missatge, la J ja no es veu i les tecles mouen la D.
