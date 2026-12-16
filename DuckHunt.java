@@ -28,6 +28,7 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 		int sx = 0, sy = 0;          // sortida (X)
 		boolean rescatat = false;    // true quan J arriba a D
 		boolean acabat = false;      // true quan la partida s'acaba
+		int moviments = 0;           // FASE 8: moviments fets pel jugador
 
 		// FASE 1: mida del tauler (Erikpeto)
 		do {
@@ -101,6 +102,8 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			}
 			// ------------------- fi codi de l'ERIK ---------------------
 
+			int abansX = jx, abansY = jy;   // FASE 8: per saber si J s'ha mogut de veritat
+
 			// 2) Llegir la tecla
 			System.out.println("Moviment (W A S D):");
 			if (!llegir.hasNext()) {   // si s'acaba l'entrada (Ctrl+D), sortim
@@ -122,6 +125,11 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 				} else {
 					System.out.println("Per aquí no pots, és la vora del tauler.");
 				}
+			}
+
+			// FASE 8 · Pistacho · només compta si J ha canviat de casella (no les vores ni les tecles dolentes)
+			if (jx != abansX || jy != abansY) {
+				moviments++;
 			}
 
 			// ==================================================================
@@ -148,6 +156,9 @@ Quan el pollet és salvat pel Jugador, la D és arrosegada pel Jugador per porta
 			}
 		}
 		// ======================== fi FASE 4 · Pistacho ====================
+
+		// FASE 8 · Pistacho · mostrar el comptador en acabar la partida
+		System.out.println("Has fet " + moviments + " moviments.");
 
 		llegir.close();
 	}
