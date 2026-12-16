@@ -22,6 +22,8 @@ Un comptador de moviments del jugador. Suma 1 cada vegada que el jugador es mou 
 
 **El plantejament.** El que més em va costar va ser pensar com fer-ho abans de posar-me a programar: on posar el comptador i quan s'ha de sumar un moviment.
 
+**Les condicions dels `if`.** De vegades tenia clar que calia un `if`, però no sabia quina condició havia de posar-hi.
+
 ## Proves
 
 - `d`, `d`, `x`, `w`: surt "Només W, A, S o D." una vegada i "Has fet 3 moviments.".
