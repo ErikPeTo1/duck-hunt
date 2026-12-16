@@ -22,7 +22,7 @@ Quan la J arriba a la casella del pollet:
 
 ## Complicacions
 
-*(Pendent: ho escric amb les meves paraules.)*
+**El plantejament.** El que més em va costar va ser pensar com fer-ho abans de posar-me a programar: com fer que, un cop rescatat, les tecles moguessin la D en lloc de la J.
 
 ## Proves
 
